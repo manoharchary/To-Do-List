@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+</head>
+<body>
+<div id="root"></div>
+<!-- React CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<!-- React Code -->
+<script type="text/babel">
+  function App() {
+    const [task, setTask] = React.useState("");
+    const [list, setList] = React.useState([]);
+      return (
+      <div style={{ textAlign: "center" }}>
+        <h2>TODO App</h2>
+
+        <input
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+        />
+
+        <button onClick={() => {
+          if (task) {
+            setList([...list, task]);
+            setTask("");
+          }
+        }}>
+          Add
+        </button>
+
+        <ul>
+          {list.map((t, i) => (
+            <li key={i} onClick={() =>
+              setList(list.filter((_, j) => j !== i))
+            }>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
